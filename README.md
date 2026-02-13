@@ -1,5 +1,7 @@
 # markdown-new
 
+[![CI](https://github.com/davelindo/markdown-new-python-client/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/davelindo/markdown-new-python-client/actions/workflows/ci.yml)
+[![Publish](https://github.com/davelindo/markdown-new-python-client/actions/workflows/publish.yml/badge.svg)](https://github.com/davelindo/markdown-new-python-client/actions/workflows/publish.yml)
 [![PyPI - Version](https://img.shields.io/pypi/v/markdown-new.svg)](https://pypi.org/project/markdown-new/)
 [![PyPI - Python Version](https://img.shields.io/pypi/pyversions/markdown-new.svg)](https://pypi.org/project/markdown-new/)
 [![License](https://img.shields.io/github/license/davelindo/markdown-new-python-client.svg)](LICENSE)
