@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test-and-validate:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.8", "3.9", "3.10", "3.11", "3.12"]
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+      - name: Install project dependencies
+        run: |
+          uv venv
+          uv pip install -e ".[dev]" build twine
+      - name: Lint and format checks
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+          uv run black --check .
+      - name: Run tests
+        run: uv run pytest
+      - name: Build and validate package
+        run: |
+          uv run python -m build
+          uv run twine check dist/*

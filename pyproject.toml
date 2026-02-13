@@ -1,0 +1,74 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "markdown-new"
+version = "0.0.1"
+description = "Python client library for markdown.new URL-to-Markdown conversion"
+readme = "README.md"
+requires-python = ">=3.8"
+license = "MIT"
+dependencies = ["httpx>=0.27"]
+keywords = ["markdown", "markdown.new", "api", "http", "python", "client"]
+authors = [
+  { name = "Dave Lindon", email = "dave@knowledge2.ai" }
+]
+maintainers = [
+  { name = "Dave Lindon", email = "dave@knowledge2.ai" }
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.8",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Internet :: WWW/HTTP",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://markdown.new/"
+Documentation = "https://markdown.new/"
+Repository = "https://github.com/davelindo/markdown-new-python-client"
+Source = "https://github.com/davelindo/markdown-new-python-client"
+Issues = "https://github.com/davelindo/markdown-new-python-client/issues"
+
+[project.optional-dependencies]
+dev = [
+  "black>=24.10.0",
+  "pre-commit",
+  "pytest",
+  "pytest-asyncio",
+  "ruff>=0.5.0",
+]
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+addopts = "-q"
+markers = [
+  "integration: marks tests that require network and live service access",
+]
+
+[tool.ruff]
+target-version = "py38"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+ignore = []
+
+[tool.black]
+line-length = 120

@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Build artifacts
+dist/
+build/
+*.egg-info/
+
+# Tests/tooling cache
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.tox/
+
+# Local tooling artifacts
+.desloppify/
